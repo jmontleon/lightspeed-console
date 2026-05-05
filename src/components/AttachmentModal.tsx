@@ -10,10 +10,11 @@ import {
   CodeBlockAction,
   CodeBlockCode,
   Form,
+  ModalBody,
   Split,
   SplitItem,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
 } from '@patternfly/react-core';
 import { PencilAltIcon, UndoIcon } from '@patternfly/react-icons';
 
@@ -30,14 +31,14 @@ const ResourceHeader: React.FC = () => {
   const attachment: Attachment = useSelector((s: State) => s.plugins?.ols?.get('openAttachment'));
 
   return (
-    <Text className="ols-plugin__code-block__title" component={TextVariants.h5}>
+    <Content className="ols-plugin__code-block__title" component={ContentVariants.h5}>
       <ResourceIcon kind={attachment?.kind} /> {attachment?.name}
       {isAttachmentChanged(attachment) && (
         <span className="ols-plugin__inline-icon">
           <PencilAltIcon />
         </span>
       )}
-    </Text>
+    </Content>
   );
 };
 
@@ -56,7 +57,7 @@ const Editor: React.FC<EditorProps> = ({ onChange }) => {
 
   // In more recent versions of the dynamic plugin SDK, the useUserSettings hook can be used to get
   // the current theme, but to maintain 4.15 compatibility we are not upgrading the SDK yet
-  const isDarkTheme = document.documentElement.classList.contains('pf-v5-theme-dark');
+  const isDarkTheme = document.documentElement.classList.contains('pf-v6-theme-dark');
 
   return (
     <CodeEditor
@@ -164,50 +165,52 @@ const AttachmentModal: React.FC = () => {
         </>
       }
     >
-      <p>
-        {t(
-          'You can preview and optionally edit the code displayed in the modal before attaching it to your prompt.',
-        )}
-      </p>
-      {isEditing ? <Editor onChange={setEditorValue} /> : <Viewer />}
-      <div className="ols-plugin__attachment-modal-actions">
-        <Form>
-          {isEditing ? (
-            <ActionGroup>
-              <Button onClick={onSave} type="submit" variant="primary">
-                {t('Save')}
-              </Button>
-              <Button onClick={setNotEditing} variant="link">
-                {t('Cancel')}
-              </Button>
-            </ActionGroup>
-          ) : (
-            <Split>
-              <SplitItem isFilled>
-                <ActionGroup>
-                  {attachment?.isEditable && (
-                    <Button onClick={setEditing} type="submit" variant="primary">
-                      {t('Edit')}
-                    </Button>
-                  )}
-                  <Button onClick={onClose} variant="link">
-                    {t('Dismiss')}
-                  </Button>
-                </ActionGroup>
-              </SplitItem>
-              {attachment?.originalValue && attachment.originalValue !== attachment.value && (
-                <SplitItem>
+      <ModalBody>
+        <p>
+          {t(
+            'You can preview and optionally edit the code displayed in the modal before attaching it to your prompt.',
+          )}
+        </p>
+        {isEditing ? <Editor onChange={setEditorValue} /> : <Viewer />}
+        <div className="ols-plugin__attachment-modal-actions">
+          <Form>
+            {isEditing ? (
+              <ActionGroup>
+                <Button onClick={onSave} type="submit" variant="primary">
+                  {t('Save')}
+                </Button>
+                <Button onClick={setNotEditing} variant="link">
+                  {t('Cancel')}
+                </Button>
+              </ActionGroup>
+            ) : (
+              <Split>
+                <SplitItem isFilled>
                   <ActionGroup>
-                    <Button icon={<UndoIcon />} isDanger onClick={onRevert} variant="link">
-                      {t('Revert to original')}
+                    {attachment?.isEditable && (
+                      <Button onClick={setEditing} type="submit" variant="primary">
+                        {t('Edit')}
+                      </Button>
+                    )}
+                    <Button onClick={onClose} variant="link">
+                      {t('Dismiss')}
                     </Button>
                   </ActionGroup>
                 </SplitItem>
-              )}
-            </Split>
-          )}
-        </Form>
-      </div>
+                {attachment?.originalValue && attachment.originalValue !== attachment.value && (
+                  <SplitItem>
+                    <ActionGroup>
+                      <Button icon={<UndoIcon />} isDanger onClick={onRevert} variant="link">
+                        {t('Revert to original')}
+                      </Button>
+                    </ActionGroup>
+                  </SplitItem>
+                )}
+              </Split>
+            )}
+          </Form>
+        </div>
+      </ModalBody>
     </Modal>
   );
 };

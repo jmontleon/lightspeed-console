@@ -25,7 +25,8 @@ import {
   Slider,
   SliderOnChangeEvent,
   Spinner,
-  Text,
+  Content,
+  ModalBody,
 } from '@patternfly/react-core';
 
 import { AttachmentTypes } from '../attachments';
@@ -383,15 +384,16 @@ const AttachLogModal: React.FC<AttachLogModalProps> = ({ isOpen, onClose, resour
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={t('Configure log attachment')}>
-      <Text>
-        {t(
-          'You can select a container and specify the most recent number of lines of its log file to include as an attachment for detailed troubleshooting and analysis.',
+      <ModalBody>
+        <Content>
+          {t(
+            'You can select a container and specify the most recent number of lines of its log file to include as an attachment for detailed troubleshooting and analysis.',
+          )}
+        </Content>
+        {scaleTargetError && (
+          <Error title={t('Failed to load scale target')}>{scaleTargetError.message}</Error>
         )}
-      </Text>
-      {scaleTargetError && (
-        <Error title={t('Failed to load scale target')}>{scaleTargetError.message}</Error>
-      )}
-      <Form>
+        <Form>
         {!scaleTargetError && (
           <>
             {showPodInput && (
@@ -478,6 +480,7 @@ const AttachLogModal: React.FC<AttachLogModalProps> = ({ isOpen, onClose, resour
         </ActionGroup>
         {isLoading && <Spinner size="md" />}
       </Form>
+      </ModalBody>
     </Modal>
   );
 };

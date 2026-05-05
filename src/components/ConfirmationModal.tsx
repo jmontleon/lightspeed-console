@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Modal, ModalVariant } from '@patternfly/react-core';
+import { Button, Modal, ModalBody, ModalFooter, ModalHeader, ModalVariant } from '@patternfly/react-core';
 
 type Props = {
   handleRedirect: (event: React.MouseEvent<HTMLButtonElement>) => void;
@@ -11,23 +11,26 @@ const ConfirmationModal: React.FC<Props> = ({ handleRedirect }) => {
 
   return (
     <Modal
-      actions={[
-        <Button id="leave" key="leave" onClick={handleRedirect} variant="primary">
-          {t('Leave')}
-        </Button>,
-        <Button id="stay" key="stay" onClick={handleRedirect} variant="link">
-          {t('Stay')}
-        </Button>,
-      ]}
       aria-describedby="modal-title-icon-description"
       className="redirect-modal"
       isOpen={true}
-      showClose={false}
-      title={t('Do you want to leave this page?')}
-      titleIconVariant="warning"
       variant={ModalVariant.small}
     >
-      {t('Changes you made may not be saved.')}
+      <ModalHeader
+        title={t('Do you want to leave this page?')}
+        titleIconVariant="warning"
+      />
+      <ModalBody>
+        {t('Changes you made may not be saved.')}
+      </ModalBody>
+      <ModalFooter>
+        <Button id="leave" key="leave" onClick={handleRedirect} variant="primary">
+          {t('Leave')}
+        </Button>
+        <Button id="stay" key="stay" onClick={handleRedirect} variant="link">
+          {t('Stay')}
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };
