@@ -68,11 +68,12 @@ const ImportAction: React.FC<Props> = ({ value }) => {
     <>
       {showModal && !isImportYAMLPage && <ConfirmationModal handleRedirect={handleRedirect} />}
       <Tooltip aria="none" content={t('Import to console')} trigger="mouseenter focus click">
-        <Button icon={<PlusCircleIcon />}
+        <Button
           aria-label={t('Import to console')}
+          icon={<PlusCircleIcon />}
           onClick={handleClick}
           variant={ButtonVariant.plain}
-         />
+        />
       </Tooltip>
     </>
   );

@@ -15,6 +15,7 @@ import {
   CodeBlock,
   CodeBlockAction,
   CodeBlockCode,
+  Content,
   Dropdown,
   DropdownItem,
   DropdownList,
@@ -25,7 +26,6 @@ import {
   Slider,
   SliderOnChangeEvent,
   Spinner,
-  Content,
 } from '@patternfly/react-core';
 
 import { AttachmentTypes } from '../attachments';

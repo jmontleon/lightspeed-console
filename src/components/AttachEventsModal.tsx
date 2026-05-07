@@ -9,6 +9,7 @@ import {
   CodeBlock,
   CodeBlockAction,
   CodeBlockCode,
+  Content,
   Form,
   FormGroup,
   HelperText,
@@ -16,7 +17,6 @@ import {
   Slider,
   SliderOnChangeEvent,
   Spinner,
-  Content,
 } from '@patternfly/react-core';
 
 import { AttachmentTypes } from '../attachments';

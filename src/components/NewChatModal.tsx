@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { YellowExclamationTriangleIcon } from '@openshift-console/dynamic-plugin-sdk';
-import { ActionGroup, Button, Form, Content } from '@patternfly/react-core';
+import { ActionGroup, Button, Content, Form } from '@patternfly/react-core';
 
 import Modal from './Modal';
 

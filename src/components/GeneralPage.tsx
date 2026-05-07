@@ -602,29 +602,35 @@ const GeneralPage: React.FC<GeneralPageProps> = ({ onClose, onCollapse, onExpand
 
   return (
     <Page>
-      <PageSection hasBodyWrapper={false} className={isWelcomePage ? undefined : 'ols-plugin__header'} >
+      <PageSection
+        className={isWelcomePage ? undefined : 'ols-plugin__header'}
+        hasBodyWrapper={false}
+      >
         {onExpand && (
-          <Button icon={<ExpandIcon />}
+          <Button
             className="ols-plugin__popover-control"
+            icon={<ExpandIcon />}
             onClick={onExpand}
             title={t('Expand')}
             variant="plain"
-           />
+          />
         )}
         {onCollapse && (
-          <Button icon={<CompressIcon />}
+          <Button
             className="ols-plugin__popover-control"
+            icon={<CompressIcon />}
             onClick={onCollapse}
             title={t('Collapse')}
             variant="plain"
-           />
+          />
         )}
-        <Button icon={<WindowMinimizeIcon />}
+        <Button
           className="ols-plugin__popover-control"
+          icon={<WindowMinimizeIcon />}
           onClick={onClose}
           title={t('Minimize')}
           variant="plain"
-         />
+        />
         {!isWelcomePage && (
           <Level>
             <LevelItem>
@@ -645,12 +651,12 @@ const GeneralPage: React.FC<GeneralPageProps> = ({ onClose, onCollapse, onExpand
         )}
       </PageSection>
 
-      <PageSection hasBodyWrapper={false}
+      <PageSection
         aria-label={t('OpenShift Lightspeed chat history')}
         className="ols-plugin__chat-history"
+        hasBodyWrapper={false}
         hasOverflowScroll
         isFilled
-        
       >
         {isWelcomePage && <Welcome />}
         <AuthAlert authStatus={authStatus} />
@@ -664,7 +670,7 @@ const GeneralPage: React.FC<GeneralPageProps> = ({ onClose, onCollapse, onExpand
       </PageSection>
 
       {authStatus !== AuthStatus.NotAuthenticated && authStatus !== AuthStatus.NotAuthorized && (
-        <PageSection hasBodyWrapper={false} className="ols-plugin__chat-prompt" isFilled={false} >
+        <PageSection className="ols-plugin__chat-prompt" hasBodyWrapper={false} isFilled={false}>
           <Form onSubmit={isStreaming ? onStreamCancel : onSubmit}>
             <Split hasGutter>
               <SplitItem>

@@ -11,12 +11,13 @@ const CloseButton: React.FC<Props> = ({ onClose }) => {
   const { t } = useTranslation('plugin__lightspeed-console-plugin');
 
   return (
-    <Button icon={<TimesIcon />}
+    <Button
       className="ols-plugin__popover-control"
+      icon={<TimesIcon />}
       onClick={onClose}
       title={t('Close')}
       variant="plain"
-     />
+    />
   );
 };
 

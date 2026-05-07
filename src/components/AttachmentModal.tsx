@@ -9,11 +9,11 @@ import {
   CodeBlock,
   CodeBlockAction,
   CodeBlockCode,
+  Content,
+  ContentVariants,
   Form,
   Split,
   SplitItem,
-  Content,
-  ContentVariants,
 } from '@patternfly/react-core';
 import { PencilAltIcon, UndoIcon } from '@patternfly/react-icons';
 
