@@ -40,8 +40,7 @@ const AttachmentLabel: React.FC<AttachmentLabelProps> = ({ attachment, isEditabl
         </>
       }
     >
-      <Label className="ols-plugin__context-label" onClick={onClick} onClose={onClose}>
-        <ResourceIcon kind={kind} />
+      <Label className="ols-plugin__context-label" onClick={onClick} onClose={onClose} icon={<ResourceIcon kind={kind} />}>
         <span className="ols-plugin__context-label-text">{name}</span>
         {isChanged && (
           <span className="ols-plugin__inline-icon">

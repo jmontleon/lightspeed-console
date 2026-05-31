@@ -14,6 +14,7 @@ import {
   FormGroup,
   HelperText,
   HelperTextItem,
+  ModalBody,
   Slider,
   SliderOnChangeEvent,
   Spinner,
@@ -129,6 +130,7 @@ const AttachEventsModal: React.FC<Props> = ({ isOpen, kind, name, namespace, onC
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={t('Configure events attachment')}>
+      <ModalBody>
       <Content component="p">
         {t(
           'You can specify the most recent number of events from this resource to include as an attachment for detailed troubleshooting and analysis.',
@@ -182,6 +184,7 @@ const AttachEventsModal: React.FC<Props> = ({ isOpen, kind, name, namespace, onC
           </Button>
         </ActionGroup>
       </Form>
+      </ModalBody>
     </Modal>
   );
 };

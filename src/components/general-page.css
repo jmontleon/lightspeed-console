@@ -32,13 +32,13 @@
 }
 
 .ols-plugin__code-block__title {
-  padding-left: var(--pf-v5-global--spacer--md);
-  padding-top: var(--pf-v5-global--spacer--form-element);
+  padding-left: var(--pf-t--global--spacer--md);
+  padding-top: var(--pf-t--global--spacer--xs);
 }
 
 .ols-plugin__code-inline {
-  font-family: var(--pf-v5-global--FontFamily--monospace);
-  font-weight: var(--pf-v5-global--FontWeight--bold);
+  font-family: var(--pf-t--global--FontFamily--monospace);
+  font-weight: var(--pf-t--global--font--weight--heading--bold);
 }
 
 .ols-plugin__feedback h6 {
@@ -92,7 +92,7 @@
 }
 
 .ols-plugin__inline-icon {
-  margin-left: var(--pf-v5-global--spacer--sm);
+  margin-left: var(--pf-t--global--spacer--200);
 }
 
 .ols-plugin__prompt {

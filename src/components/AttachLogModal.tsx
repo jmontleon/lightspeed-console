@@ -17,6 +17,7 @@ import {
   Content,
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
   DropdownList,
   Form,
   FormGroup,
@@ -50,9 +51,9 @@ const ContainerDropdown: React.FC<ContainerInputProps> = ({
   const [isOpen, toggleIsOpen, , closeDropdown, setIsOpen] = useBoolean(false);
 
   const onSelect = React.useCallback(
-    (_e: React.MouseEvent<Element, MouseEvent> | undefined, newValue: string) => {
+    (_e: React.MouseEvent<Element, MouseEvent> | undefined, newValue: DropdownItemProps['value']) => {
       closeDropdown();
-      setContainer(newValue);
+      setContainer(newValue as string);
     },
     [closeDropdown, setContainer],
   );
@@ -142,7 +143,7 @@ const PodDropdown: React.FC<PodInputProps> = ({ pods, selectedPod, setPod }) => 
   const [isOpen, toggleIsOpen, , closeDropdown, setIsOpen] = useBoolean(false);
 
   const onSelect = React.useCallback(
-    (_e: React.MouseEvent<Element, MouseEvent> | undefined, podUID: string) => {
+    (_e: React.MouseEvent<Element, MouseEvent> | undefined, podUID: DropdownItemProps['value']) => {
       closeDropdown();
       const newPod = pods.find((p: K8sResourceKind) => p.metadata?.uid === podUID);
       if (newPod) {
@@ -154,8 +155,8 @@ const PodDropdown: React.FC<PodInputProps> = ({ pods, selectedPod, setPod }) => 
 
   const toggle = React.useCallback(
     (toggleRef: React.Ref<HTMLButtonElement>) => (
-      <MenuToggle isExpanded={isOpen} onClick={toggleIsOpen} ref={toggleRef}>
-        <ResourceIcon kind="Pod" /> {selectedPod?.metadata?.name}
+      <MenuToggle icon={<ResourceIcon kind="Pod" />} isExpanded={isOpen} onClick={toggleIsOpen} ref={toggleRef}>
+        {selectedPod?.metadata?.name}
       </MenuToggle>
     ),
     [isOpen, selectedPod, toggleIsOpen],
