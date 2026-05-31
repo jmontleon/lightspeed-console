@@ -77,7 +77,7 @@ const config: Configuration = {
     new DefinePlugin({
       'process.env.OLS_API_BEARER_TOKEN': JSON.stringify(process.env.OLS_API_BEARER_TOKEN),
     }),
-    new ConsoleRemotePlugin(),
+    new ConsoleRemotePlugin({ validateSharedModules: false }),
     new CopyWebpackPlugin({
       patterns: [{ from: path.resolve(__dirname, 'locales'), to: 'locales' }],
     }),

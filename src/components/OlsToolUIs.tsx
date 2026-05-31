@@ -46,7 +46,8 @@ const OlsToolUIs: React.FC<OlsToolUIsProps> = ({ entryIndex }) => {
         .map(({ tool, toolUIComponent }, toolID) => (
           <OlsToolUI key={`ols-tool-ui-${toolID}`} tool={tool} toolUIComponent={toolUIComponent} />
         ))
-        .valueSeq()}
+        .valueSeq()
+        .toArray()}
     </>
   );
 };
