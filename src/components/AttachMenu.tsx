@@ -10,13 +10,13 @@ import {
 } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Alert,
-  Icon,
   Label,
   MenuToggle,
   MenuToggleElement,
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   Spinner,
   Title,
   Tooltip,
@@ -158,7 +158,7 @@ const AttachMenu: React.FC = () => {
   const [context] = kind === 'Alert' && name ? [] : k8sContext;
 
   const onSelect = React.useCallback(
-    (_e: React.MouseEvent | undefined, attachmentType: string) => {
+    (_e: React.MouseEvent | undefined, attachmentType: SelectOptionProps['value']) => {
       if (attachmentType === AttachmentTypes.Events) {
         openEventsModal();
         close();
@@ -296,13 +296,12 @@ const AttachMenu: React.FC = () => {
             onClick={toggleIsOpen}
             ref={toggleRef}
             variant="plain"
-          >
-            <Icon size="md">
+            icon={
               <PlusCircleIcon
                 className={isOpen ? 'ols-plugin__context-menu-icon--active' : undefined}
               />
-            </Icon>
-          </MenuToggle>
+            }
+          />
         </div>
       </Tooltip>
     ),
@@ -379,8 +378,9 @@ const AttachMenu: React.FC = () => {
                     name,
                     namespace,
                   })}
+                  icon={<ResourceIcon kind={kind} />}
                 >
-                  <ResourceIcon kind={kind} /> {name}
+                  {name}
                 </Label>
               </>
             )}

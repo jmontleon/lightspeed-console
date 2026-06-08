@@ -343,10 +343,10 @@ const Welcome: React.FC = () => {
   return (
     <>
       <div className="ols-plugin__welcome-logo"></div>
-      <Title className="pf-v5-u-text-align-center" headingLevel="h1">
+      <Title className="pf-v6-u-text-align-center" headingLevel="h1">
         {t('Red Hat OpenShift Lightspeed')}
       </Title>
-      <Title className="ols-plugin__welcome-subheading pf-v5-u-text-align-center" headingLevel="h4">
+      <Title className="ols-plugin__welcome-subheading pf-v6-u-text-align-center" headingLevel="h4">
         {t(
           'Explore deeper insights, engage in meaningful discussions, and unlock new possibilities with Red Hat OpenShift Lightspeed. Answers are provided by generative AI technology, please use appropriate caution when following recommendations.',
         )}
@@ -602,35 +602,32 @@ const GeneralPage: React.FC<GeneralPageProps> = ({ onClose, onCollapse, onExpand
 
   return (
     <Page>
-      <PageSection className={isWelcomePage ? undefined : 'ols-plugin__header'} variant="light">
+      <PageSection className={isWelcomePage ? undefined : 'ols-plugin__header'} variant="default">
         {onExpand && (
           <Button
             className="ols-plugin__popover-control"
+            icon={<ExpandIcon />}
             onClick={onExpand}
             title={t('Expand')}
             variant="plain"
-          >
-            <ExpandIcon />
-          </Button>
+          />
         )}
         {onCollapse && (
           <Button
             className="ols-plugin__popover-control"
+            icon={<CompressIcon />}
             onClick={onCollapse}
             title={t('Collapse')}
             variant="plain"
-          >
-            <CompressIcon />
-          </Button>
+          />
         )}
         <Button
           className="ols-plugin__popover-control"
+          icon={<WindowMinimizeIcon />}
           onClick={onClose}
           title={t('Minimize')}
           variant="plain"
-        >
-          <WindowMinimizeIcon />
-        </Button>
+        />
         {!isWelcomePage && (
           <Level>
             <LevelItem>
@@ -656,7 +653,7 @@ const GeneralPage: React.FC<GeneralPageProps> = ({ onClose, onCollapse, onExpand
         className="ols-plugin__chat-history"
         hasOverflowScroll
         isFilled
-        variant="light"
+        variant="default"
       >
         {isWelcomePage && <Welcome />}
         <AuthAlert authStatus={authStatus} />
@@ -670,7 +667,7 @@ const GeneralPage: React.FC<GeneralPageProps> = ({ onClose, onCollapse, onExpand
       </PageSection>
 
       {authStatus !== AuthStatus.NotAuthenticated && authStatus !== AuthStatus.NotAuthorized && (
-        <PageSection className="ols-plugin__chat-prompt" isFilled={false} variant="light">
+        <PageSection className="ols-plugin__chat-prompt" isFilled={false} variant="default">
           <Form onSubmit={isStreaming ? onStreamCancel : onSubmit}>
             <Split hasGutter>
               <SplitItem>
@@ -699,9 +696,7 @@ const GeneralPage: React.FC<GeneralPageProps> = ({ onClose, onCollapse, onExpand
                 />
               </SplitItem>
               <SplitItem className="ols-plugin__chat-prompt-submit">
-                <Button className="ols-plugin__chat-prompt-button" type="submit" variant="primary">
-                  {isStreaming ? <StopIcon /> : <PaperPlaneIcon />}
-                </Button>
+                <Button className="ols-plugin__chat-prompt-button" icon={isStreaming ? <StopIcon /> : <PaperPlaneIcon />} type="submit" variant="primary" />
               </SplitItem>
             </Split>
           </Form>

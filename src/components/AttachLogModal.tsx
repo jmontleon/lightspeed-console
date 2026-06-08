@@ -17,6 +17,7 @@ import {
   CodeBlockCode,
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
   DropdownList,
   Form,
   FormGroup,
@@ -25,7 +26,7 @@ import {
   Slider,
   SliderOnChangeEvent,
   Spinner,
-  Text,
+  Content,
 } from '@patternfly/react-core';
 
 import { AttachmentTypes } from '../attachments';
@@ -50,9 +51,9 @@ const ContainerDropdown: React.FC<ContainerInputProps> = ({
   const [isOpen, toggleIsOpen, , close, setIsOpen] = useBoolean(false);
 
   const onSelect = React.useCallback(
-    (_e: React.MouseEvent<Element, MouseEvent> | undefined, newValue: string) => {
+    (_e: React.MouseEvent<Element, MouseEvent> | undefined, newValue: DropdownItemProps['value']) => {
       close();
-      setContainer(newValue);
+      setContainer(newValue as string);
     },
     [close, setContainer],
   );
@@ -63,8 +64,8 @@ const ContainerDropdown: React.FC<ContainerInputProps> = ({
       onOpenChange={setIsOpen}
       onSelect={onSelect}
       toggle={(toggleRef) => (
-        <MenuToggle isExpanded={isOpen} onClick={toggleIsOpen} ref={toggleRef}>
-          <ResourceIcon kind="Container" /> {selectedContainer}
+        <MenuToggle isExpanded={isOpen} onClick={toggleIsOpen} ref={toggleRef} icon={<ResourceIcon kind="Container" />}>
+          {selectedContainer}
         </MenuToggle>
       )}
     >
@@ -137,9 +138,9 @@ const PodDropdown: React.FC<PodInputProps> = ({ pods, selectedPod, setPod }) => 
   const [isOpen, toggleIsOpen, , close, setIsOpen] = useBoolean(false);
 
   const onSelect = React.useCallback(
-    (_e: React.MouseEvent<Element, MouseEvent> | undefined, newPod: K8sResourceKind) => {
+    (_e: React.MouseEvent<Element, MouseEvent> | undefined, newPod: DropdownItemProps['value']) => {
       close();
-      setPod(newPod);
+      setPod(newPod as K8sResourceKind);
     },
     [close, setPod],
   );
@@ -150,8 +151,8 @@ const PodDropdown: React.FC<PodInputProps> = ({ pods, selectedPod, setPod }) => 
       onOpenChange={setIsOpen}
       onSelect={onSelect}
       toggle={(toggleRef) => (
-        <MenuToggle isExpanded={isOpen} onClick={toggleIsOpen} ref={toggleRef}>
-          <ResourceIcon kind="Pod" /> {selectedPod?.metadata?.name}
+        <MenuToggle isExpanded={isOpen} onClick={toggleIsOpen} ref={toggleRef} icon={<ResourceIcon kind="Pod" />}>
+          {selectedPod?.metadata?.name}
         </MenuToggle>
       )}
     >
@@ -383,11 +384,11 @@ const AttachLogModal: React.FC<AttachLogModalProps> = ({ isOpen, onClose, resour
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={t('Configure log attachment')}>
-      <Text>
+      <Content>
         {t(
           'You can select a container and specify the most recent number of lines of its log file to include as an attachment for detailed troubleshooting and analysis.',
         )}
-      </Text>
+      </Content>
       {scaleTargetError && (
         <Error title={t('Failed to load scale target')}>{scaleTargetError.message}</Error>
       )}

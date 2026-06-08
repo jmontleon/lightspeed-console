@@ -9,14 +9,16 @@ import {
   CodeBlock,
   CodeBlockAction,
   CodeBlockCode,
+  Content,
   Form,
   FormGroup,
   HelperText,
   HelperTextItem,
+  ModalBody,
+  ModalHeader,
   Slider,
   SliderOnChangeEvent,
   Spinner,
-  Text,
 } from '@patternfly/react-core';
 
 import { AttachmentTypes } from '../attachments';
@@ -128,60 +130,63 @@ const AttachEventsModal: React.FC<Props> = ({ isOpen, kind, name, namespace, onC
   );
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={t('Configure events attachment')}>
-      <Text>
-        {t(
-          'You can specify the most recent number of events from this resource to include as an attachment for detailed troubleshooting and analysis.',
-        )}
-      </Text>
-      <Form>
-        {isLoading && <Spinner size="md" />}
-        {!isLoading &&
-          (events.length === 0 ? (
-            <HelperText>
-              <HelperTextItem variant="indeterminate">{t('No events')}</HelperTextItem>
-            </HelperText>
-          ) : (
-            <>
-              <FormGroup label={t('Most recent {{numEvents}} events', { numEvents })}>
-                <Slider
-                  max={events.length}
-                  min={1}
-                  onChange={onInputNumEventsChange}
-                  showTicks={events.length <= 40}
-                  value={numEvents}
-                />
-              </FormGroup>
-              <CodeBlock
-                actions={
-                  <>
-                    <CodeBlockAction />
-                    <CodeBlockAction>
-                      <CopyAction value={yaml} />
-                    </CodeBlockAction>
-                  </>
-                }
-                className="ols-plugin__code-block ols-plugin__code-block--preview"
-              >
-                <CodeBlockCode
-                  className="ols-plugin__code-block-code"
-                  style={{ whiteSpace: 'pre' }}
+    <Modal isOpen={isOpen} onClose={onClose}>
+      <ModalHeader title={t('Configure events attachment')} />
+      <ModalBody>
+        <Content>
+          {t(
+            'You can specify the most recent number of events from this resource to include as an attachment for detailed troubleshooting and analysis.',
+          )}
+        </Content>
+        <Form>
+          {isLoading && <Spinner size="md" />}
+          {!isLoading &&
+            (events.length === 0 ? (
+              <HelperText>
+                <HelperTextItem variant="indeterminate">{t('No events')}</HelperTextItem>
+              </HelperText>
+            ) : (
+              <>
+                <FormGroup label={t('Most recent {{numEvents}} events', { numEvents })}>
+                  <Slider
+                    max={events.length}
+                    min={1}
+                    onChange={onInputNumEventsChange}
+                    showTicks={events.length <= 40}
+                    value={numEvents}
+                  />
+                </FormGroup>
+                <CodeBlock
+                  actions={
+                    <>
+                      <CodeBlockAction />
+                      <CodeBlockAction>
+                        <CopyAction value={yaml} />
+                      </CodeBlockAction>
+                    </>
+                  }
+                  className="ols-plugin__code-block ols-plugin__code-block--preview"
                 >
-                  {yaml}
-                </CodeBlockCode>
-              </CodeBlock>
-            </>
-          ))}
-        {error && <Error title={t('Failed to load events')}>{error}</Error>}
-        <ActionGroup>
-          <Button isDisabled={numEvents < 1} onClick={onSubmit} type="submit" variant="primary">
-            {t('Attach')}
-          </Button>
-          <Button onClick={onClose} type="submit" variant="link">
-            {t('Cancel')}
-          </Button>
-        </ActionGroup>
-      </Form>
+                  <CodeBlockCode
+                    className="ols-plugin__code-block-code"
+                    style={{ whiteSpace: 'pre' }}
+                  >
+                    {yaml}
+                  </CodeBlockCode>
+                </CodeBlock>
+              </>
+            ))}
+          {error && <Error title={t('Failed to load events')}>{error}</Error>}
+          <ActionGroup>
+            <Button isDisabled={numEvents < 1} onClick={onSubmit} type="submit" variant="primary">
+              {t('Attach')}
+            </Button>
+            <Button onClick={onClose} type="submit" variant="link">
+              {t('Cancel')}
+            </Button>
+          </ActionGroup>
+        </Form>
+      </ModalBody>
     </Modal>
   );
 };

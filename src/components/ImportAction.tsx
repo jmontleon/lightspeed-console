@@ -72,9 +72,8 @@ const ImportAction: React.FC<Props> = ({ value }) => {
           aria-label={t('Import to console')}
           onClick={handleClick}
           variant={ButtonVariant.plain}
-        >
-          <PlusCircleIcon />
-        </Button>
+          icon={<PlusCircleIcon />}
+        />
       </Tooltip>
     </>
   );

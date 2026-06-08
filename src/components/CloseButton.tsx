@@ -16,9 +16,8 @@ const CloseButton: React.FC<Props> = ({ onClose }) => {
       onClick={onClose}
       title={t('Close')}
       variant="plain"
-    >
-      <TimesIcon />
-    </Button>
+      icon={<TimesIcon />}
+    />
   );
 };
 

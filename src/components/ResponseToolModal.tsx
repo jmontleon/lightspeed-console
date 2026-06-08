@@ -2,7 +2,7 @@ import { Map as ImmutableMap } from 'immutable';
 import * as React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { Alert, CodeBlock, CodeBlockAction, CodeBlockCode, Icon } from '@patternfly/react-core';
+import { Alert, CodeBlock, CodeBlockAction, CodeBlockCode } from '@patternfly/react-core';
 import { InfoCircleIcon } from '@patternfly/react-icons';
 
 import { openToolClear } from '../redux-actions';
@@ -45,9 +45,9 @@ const ToolModal: React.FC = () => {
       onClose={onClose}
       title={
         <>
-          <Icon status={status === 'error' ? 'danger' : 'info'}>
-            <InfoCircleIcon />
-          </Icon>{' '}
+          <InfoCircleIcon
+            color={status === 'error' ? 'var(--pf-t--global--icon--color--status--danger--default)' : 'var(--pf-t--global--icon--color--status--info--default)'}
+          />{' '}
           {t('Tool output')}
         </>
       }

@@ -182,8 +182,8 @@ spec:
     cy.exec(`echo '${config}' | oc create -f - --kubeconfig ${Cypress.env('KUBECONFIG_PATH')}`);
 
     cy.get('body').then(($body) => {
-      if ($body.find('.pf-v5-c-alert:contains("Web console update is available")').length > 0) {
-        cy.get('.pf-v5-c-alert', { timeout: 2 * MINUTE })
+      if ($body.find('.pf-v6-c-alert:contains("Web console update is available")').length > 0) {
+        cy.get('.pf-v6-c-alert', { timeout: 2 * MINUTE })
           .contains('Web console update is available', { timeout: 2 * MINUTE })
           .should('exist');
       } else {
@@ -565,7 +565,7 @@ spec:
         .should('be.visible')
         .and('contain.text', podNamePrefix);
       cy.get(modal)
-        .find('.pf-v5-c-code-editor__code textarea')
+        .find('.pf-v6-c-code-editor__code textarea')
         .type('Test modifying YAML', { force: true });
       cy.get(modal).find('button').contains('Save').click();
       cy.get(promptAttachment).click();
