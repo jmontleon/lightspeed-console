@@ -12,6 +12,7 @@ export type State = {
   };
   sdkCore: {
     user: {
+      uid?: string;
       username: string;
     };
   };

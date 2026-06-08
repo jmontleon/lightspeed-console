@@ -32,7 +32,7 @@ const ToolLabel: React.FC<ToolProps> = ({ entryIndex, toolID }) => {
       onClick={onClick}
       textMaxWidth="16ch"
     >
-      {tool.get('name')}
+      {tool.get('name') as React.ReactNode}
     </Label>
   );
 };
@@ -51,7 +51,7 @@ const ResponseTools: React.FC<ResponseToolsProps> = ({ entryIndex }) => {
       <LabelGroup numLabels={4}>
         {tools.keySeq().map((toolID) => (
           <ToolLabel entryIndex={entryIndex} key={toolID} toolID={toolID} />
-        ))}
+        )).toArray()}
       </LabelGroup>
     </div>
   );

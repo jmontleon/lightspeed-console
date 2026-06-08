@@ -9,7 +9,7 @@ type Props = {
   className?: string;
   isOpen: boolean;
   onClose: () => void;
-  title: React.ReactNode;
+  title?: React.ReactNode;
 };
 
 const Modal: React.FC<Props> = ({ children, className, isOpen, onClose, title }) => (
